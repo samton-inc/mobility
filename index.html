@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샘튼 모빌리티 | 배차 AI와 대형 버스 자율주행</title>
+<meta name="description" content="샘튼 모빌리티는 배차에서 자율주행까지, 운행을 위한 AI를 만듭니다. 배차 AI 루트아키텍트(SK이노베이션 AI 임팩트 솔루션 최우수상), 운수사 업무 시스템, NVIDIA Alpamayo 기반 대형 버스 자율주행을 개발합니다.">
+<meta name="keywords" content="샘튼, 샘튼 모빌리티, Samton, 버스 자율주행, 대형 버스 자율주행, 배차 AI, 루트아키텍트, 운수사 업무 시스템, NVIDIA Alpamayo, VLA, 자율주행 스타트업">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="주식회사 샘튼">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="샘튼 모빌리티 회사 소개 홈페이지입니다. 남색 바탕 위 버스 주행 영상으로 시작하고, 배차 AI, 운수사 업무 시스템, 대형 버스 자율주행, 주행 기록, 기술 검증, 보도, 협업 문의를 차례로 보여 줍니다. 기업 랜딩 페이지 형식입니다.">
+<meta name="theme-color" content="#07162f">
+<link rel="canonical" href="https://mobility.samton.co.kr/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="font/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="샘튼 모빌리티">
+<meta property="og:title" content="샘튼 모빌리티 | 배차 AI와 대형 버스 자율주행">
+<meta property="og:description" content="배차에서 자율주행까지, 운행을 위한 AI를 만듭니다.">
+<meta property="og:url" content="https://mobility.samton.co.kr/">
+<meta property="og:image" content="https://mobility.samton.co.kr/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인천 송도 사장교 앞 도로를 달리는 버스 시점 화면에 NVIDIA Alpamayo가 예측한 경로가 주황 선으로 그려져 있다">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="샘튼 모빌리티 | 배차 AI와 대형 버스 자율주행">
+<meta name="twitter:description" content="배차에서 자율주행까지, 운행을 위한 AI를 만듭니다.">
+<meta name="twitter:image" content="https://mobility.samton.co.kr/img/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://samton.co.kr/#organization",
+      "name": "주식회사 샘튼",
+      "alternateName": ["Samton", "Samton Inc.", "샘튼"],
+      "url": "https://samton.co.kr/",
+      "logo": "https://samton.co.kr/favicon.png",
+      "telephone": "+82-70-4107-9524",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "갯벌로 12, 미추홀타워 별관 A동 4층 401호",
+        "addressLocality": "연수구",
+        "addressRegion": "인천광역시",
+        "addressCountry": "KR"
+      },
+      "award": "SK이노베이션 AI 임팩트 솔루션 최우수상 (2026)",
+      "knowsAbout": ["버스 자율주행", "배차 최적화", "운수사 업무 시스템", "Vision-Language-Action 모델", "NVIDIA Alpamayo"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mobility.samton.co.kr/#website",
+      "url": "https://mobility.samton.co.kr/",
+      "name": "샘튼 모빌리티",
+      "alternateName": "Samton Mobility",
+      "publisher": { "@id": "https://samton.co.kr/#organization" },
+      "inLanguage": "ko"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mobility.samton.co.kr/",
+      "url": "https://mobility.samton.co.kr/",
+      "name": "샘튼 모빌리티 | 배차 AI와 대형 버스 자율주행",
+      "description": "배차에서 자율주행까지, 운행을 위한 AI를 만듭니다. 배차 AI 루트아키텍트, 운수사 업무 시스템, 대형 버스 자율주행.",
+      "isPartOf": { "@id": "https://mobility.samton.co.kr/#website" },
+      "about": { "@id": "https://samton.co.kr/#organization" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://mobility.samton.co.kr/img/og-image.jpg", "width": 1200, "height": 630 },
+      "inLanguage": "ko"
+    }
+  ]
+}
+</script>
+<style>
+/* 배치 개념: 첫 화면은 남색 위의 실주행 영상 한 장면. 영상 속 주황 선(모델이 예측한 버스 경로)이 이 사이트의 유일한 강조 장치다.
+   같은 주황은 '지금'과 '앞으로 갈 길'(걸어온 길의 점선), 예측 경로 범례, 지금 수치의 점에만 다시 쓴다.
+   실제 화면(카메라 6대, 3D 장면, 시연 영상)은 남색 판 위에 올려 같은 장치에서 나온 화면처럼 보이게 한다.
+   글꼴과 기본 값은 samton.co.kr(Pretendard, 글자색 #101728, 바탕 #f6f8fc, 선 #dce2ec, 남색 #07162f, 모서리 6/10/14)에서 가져오고,
+   제목 위 영문 소제목은 쓰지 않는다. 밝은 바탕 한 가지 화면으로 고정한다(남색 띠는 의도한 구획이다). */
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;
+  src:url("font/PretendardVariable.woff2") format("woff2-variations"),url("font/PretendardVariable.woff2") format("woff2")}
+:root{
+  color-scheme:light;
+  --ink:#101728;
+  --ink-2:#34405a;
+  --muted:#5f6a80;
+  --line:#dce2ec;
+  --bg:#f6f8fc;
+  --paper:#ffffff;
+  --navy:#07162f;
+  --navy-rgb:7,22,47;
+  --navy-2:#0d2142;
+  --on-navy:#ffffff;
+  --on-navy-2:#b6c1d5;
+  --on-navy-3:#8592ab;
+  --navy-line:rgba(255,255,255,.14);
+  --accent:#f1713d;
+  --accent-rgb:241,113,61;
+  --accent-ink:#c4471a;
+  --mist:#e9edf4;
+  --r-sm:6px; --r-md:10px; --r-lg:14px;
+  --f-sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --gut-l:max(20px, env(safe-area-inset-left, 0px));
+  --gut-r:max(20px, env(safe-area-inset-right, 0px));
+  --wrap:1240px;
+  --col-gap:24px;
+}
+@media (min-width:760px){
+  :root{--gut-l:max(32px, env(safe-area-inset-left, 0px));--gut-r:max(32px, env(safe-area-inset-right, 0px))}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.65;overflow-x:clip;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+p,dd,figcaption{text-wrap:pretty}
+h2,h3,.stat-label,.stat-note,.stop p,.legend p{text-wrap:balance}
+ol,ul{padding:0;list-style:none}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:calc(var(--wrap) + 64px);margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+
+
+/* 첫 화면 */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:var(--on-navy);height:clamp(600px, 52vw, 820px)}
+.hero-media{position:absolute;inset:0;z-index:-2;background:var(--navy)}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* 글 뒤(왼쪽 아래)만 짙게, 예측 경로가 지나는 오른쪽 가운데는 원본 그대로 둔다 */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(180deg, rgba(var(--navy-rgb),.62) 0, rgba(var(--navy-rgb),.16) 120px, rgba(var(--navy-rgb),0) 220px),
+  linear-gradient(0deg, rgba(var(--navy-rgb),1) 0, rgba(var(--navy-rgb),.74) 13%, rgba(var(--navy-rgb),.16) 34%, rgba(var(--navy-rgb),0) 50%),
+  linear-gradient(90deg, rgba(var(--navy-rgb),.72) 0, rgba(var(--navy-rgb),.44) 34%, rgba(var(--navy-rgb),0) 58%)}
+
+.top{position:absolute;top:0;left:0;right:0;z-index:3}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px}
+.brand{display:inline-flex;align-items:center;gap:14px;color:var(--on-navy);text-decoration:none}
+.brand img{height:22px;width:auto}
+.brand span{font-size:11.5px;font-weight:650;letter-spacing:.24em;line-height:22px;padding-left:14px;border-left:1px solid rgba(255,255,255,.42)}
+.nav{display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:520}
+.nav a{text-decoration:none;color:rgba(255,255,255,.84);transition:color .2s;white-space:nowrap}
+.nav a:hover{color:var(--on-navy)}
+.nav .call{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:var(--r-sm);background:var(--on-navy);color:var(--navy);font-weight:640}
+.nav .call:hover{color:var(--navy);background:var(--mist)}
+
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.hero-in .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px 48px;padding-block:0 clamp(44px, 5vw, 76px)}
+.hero h1{font-size:clamp(36px, 5.3vw, 78px);line-height:1.1;letter-spacing:-.034em;font-weight:600;text-wrap:balance}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:15px;font-weight:520}
+.hero-links a{text-decoration:none;color:rgba(255,255,255,.86);padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.34);transition:border-color .2s,color .2s;white-space:nowrap}
+.hero-links a:hover{color:var(--on-navy);border-color:var(--accent)}
+.hero-links .dl::after{content:"↓";margin-left:7px;font-weight:600}
+.legend{display:flex;align-items:flex-end;gap:16px;max-width:25em}
+.legend p{font-size:13px;line-height:1.55;color:var(--on-navy-2)}
+.legend b{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-size:13.5px;font-weight:600;color:var(--on-navy)}
+.legend b::before{content:"";flex:none;width:30px;height:3px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 1px rgba(var(--navy-rgb),.55)}
+.pause{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.42);background:rgba(var(--navy-rgb),.35);color:var(--on-navy)}
+.pause:hover{border-color:var(--on-navy)}
+.pause::before{content:"";width:10px;height:11px;background:linear-gradient(90deg,currentColor 0 3px,transparent 3px 7px,currentColor 7px 10px)}
+.pause[data-state="paused"]::before{width:0;height:0;background:none;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-left:3px}
+
+/* 수치 띠 */
+.stats{background:var(--navy);color:var(--on-navy)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--navy-line)}
+.stat{min-width:0;padding:34px 28px 50px;border-left:1px solid var(--navy-line)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat-num{font-size:clamp(40px, 4.3vw, 62px);line-height:1;font-weight:440;letter-spacing:-.036em;white-space:nowrap}
+.stat-num small{font-size:.38em;font-weight:560;letter-spacing:-.01em;margin-left:.2em;color:var(--on-navy-2)}
+.stat-label{margin-top:20px;font-size:15px;font-weight:620;line-height:1.45}
+.stat-note{margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--on-navy-2)}
+
+/* 구역 공통 */
+.sec{padding-block:clamp(84px, 9.5vw, 144px)}
+.sec.paper{background:var(--paper)}
+.sec.dark{background:var(--navy);color:var(--on-navy)}
+.sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:16px;align-items:end;margin-bottom:clamp(44px, 5.4vw, 80px)}
+.sec-head h2,.press h2{grid-column:1 / span 6;font-size:clamp(34px, 4.1vw, 58px);line-height:1.08;letter-spacing:-.034em;font-weight:560}
+.sec-head p{grid-column:8 / span 5;font-size:clamp(16px, 1.25vw, 18px);line-height:1.6;color:var(--muted)}
+.sec.dark .sec-head p{color:var(--on-navy-2)}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted)}
+.ph{overflow:hidden;border-radius:var(--r-md);background:var(--line)}
+.ph img{width:100%;height:auto}
+
+/* 걸어온 길: 지나온 구간은 실선, 지금부터 목표까지는 주황 점선 */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--col-gap)}
+.stop{position:relative;min-width:0;padding-top:48px;padding-right:8px}
+.stop::before{content:"";position:absolute;top:9px;left:0;right:calc(-1 * var(--col-gap));height:2px;background:var(--ink)}
+.stop:last-child::before{display:none}
+.stop.now::before{background:repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 16px)}
+.stop::after{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--ink);border:2px solid var(--ink)}
+.stop.now::after{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 7px rgba(var(--accent-rgb),.18)}
+.stop.next::after{background:var(--bg);border:2px dashed var(--accent)}
+.stop .when{font-size:13px;font-weight:620;letter-spacing:.01em;color:var(--muted);font-variant-numeric:tabular-nums}
+.stop.now .when,.stop.next .when{color:var(--accent-ink)}
+.stop h3{margin-top:10px;font-size:clamp(19px, 1.55vw, 22px);line-height:1.35;font-weight:620;letter-spacing:-.02em}
+.stop p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* 하는 일: 배차와 운수사 업무는 나란히, 버스 자율주행은 넓게 */
+.biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px, 4.4vw, 64px);row-gap:64px;padding-bottom:clamp(56px, 6.4vw, 96px)}
+.biz-card{min-width:0}
+.biz-card .ph{aspect-ratio:16 / 9}
+.biz-card .ph img{height:100%;object-fit:cover}
+.biz-card h3{margin-top:36px}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:44px;
+  padding-top:clamp(56px, 6.4vw, 96px);border-top:1px solid var(--line)}
+.work-text{grid-column:1 / span 4;min-width:0}
+.work-media{grid-column:6 / span 7;min-width:0}
+.work h3,.biz h3,.lab h3{font-size:clamp(28px, 2.7vw, 40px);line-height:1.15;letter-spacing:-.03em;font-weight:580}
+.work-lead{margin-top:16px;font-size:clamp(16px, 1.2vw, 18px);line-height:1.62;color:var(--ink-2)}
+.facts{margin-top:32px;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:6.4em minmax(0,1fr);column-gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact dt{font-size:25px;line-height:1.15;font-weight:540;letter-spacing:-.03em;white-space:nowrap}
+.fact dd{font-size:14px;line-height:1.5;color:var(--muted)}
+.fact dd b{display:block;margin-bottom:2px;font-size:15px;font-weight:620;color:var(--ink)}
+
+/* 버스 자율주행: 장착 사진 두 장 + 카메라 6대 화면 */
+.duo{display:grid;grid-template-columns:1.5fr .8fr;gap:12px}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo .a{aspect-ratio:3 / 2}
+.duo .b img{object-position:50% 46%}
+.cams{grid-column:1 / -1}
+.cam-wall,.screen{position:relative;padding:8px;border-radius:var(--r-lg);background:var(--navy)}
+.cam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cam{position:relative;aspect-ratio:16 / 9;overflow:hidden;border-radius:4px;background:var(--navy-2)}
+.cam img{width:100%;height:100%;object-fit:cover}
+.tag,.cam span{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:4px;background:rgba(var(--navy-rgb),.74);color:var(--on-navy);font-size:12px;font-weight:600;line-height:1.4}
+.cam-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 6px 2px;color:var(--on-navy-2);font-size:12.5px}
+.cam-status b,.readout-meta b{display:inline-flex;align-items:center;gap:8px;color:var(--on-navy);font-weight:600}
+.cam-status b::before,.readout-meta b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* 주행 기록 */
+.drives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--col-gap)}
+.drive{min-width:0}
+.drive .shot{aspect-ratio:3 / 2;overflow:hidden;border-radius:var(--r-md);background:var(--navy-2)}
+.drive .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.drive:hover .shot img{transform:scale(1.03)}
+.drive-date{margin-top:22px;font-size:13px;font-weight:560;letter-spacing:.02em;color:var(--on-navy-2);font-variant-numeric:tabular-nums}
+.drive h3{margin-top:6px;font-size:clamp(20px, 1.6vw, 23px);line-height:1.35;font-weight:600;letter-spacing:-.02em}
+.drive-car{margin-top:4px;font-size:15px;color:var(--on-navy-2)}
+.drive-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--navy-line)}
+.drive-data div{padding:14px 12px 0 0}
+.drive-data div + div{padding-left:14px;border-left:1px solid var(--navy-line)}
+.drive-data dt{font-size:12.5px;color:var(--on-navy-3)}
+.drive-data dd{margin-top:2px;font-size:21px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.drive-data dd small{font-size:13px;font-weight:520;margin-left:2px;color:var(--on-navy-2)}
+
+/* 기술 검증 */
+.lab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:28px;
+  padding-block:clamp(56px, 6.4vw, 96px);border-top:1px solid var(--line)}
+.lab.first{border-top:0;padding-top:0}
+.lab-text{grid-column:1 / span 4;min-width:0}
+.lab-media{grid-column:6 / span 7;min-width:0}
+.screen video,.screen img{width:100%;height:auto;border-radius:4px;background:var(--navy-2)}
+.screen .pause{position:absolute;right:20px;bottom:20px}
+.edge-video{margin-bottom:8px}
+.edge-video video{aspect-ratio:16 / 9;object-fit:contain;background:#000}
+.readout{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;padding:20px 16px 14px;color:var(--on-navy)}
+.readout-num{font-size:clamp(60px, 6.4vw, 92px);line-height:.92;font-weight:440;letter-spacing:-.045em;white-space:nowrap}
+.readout-num small{font-size:.34em;font-weight:560;letter-spacing:-.01em;margin-left:.18em;color:var(--on-navy-2)}
+.readout-meta{font-size:13.5px;line-height:1.5;color:var(--on-navy-2);text-align:right}
+.readout-meta b{font-size:15px;margin-bottom:3px}
+.readout-meta span{display:block}
+.pair{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.pair .shot{position:relative;overflow:hidden;border-radius:var(--r-md);background:var(--line);aspect-ratio:1280 / 639}
+.pair .shot img{width:100%;height:100%;object-fit:cover}
+.pair .tag{left:10px;top:10px;padding:4px 9px;font-size:12.5px}
+.pair figcaption{grid-column:1 / -1;margin-top:0}
+.lab-note{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);padding-top:26px;border-top:1px solid var(--line)}
+.lab-note p{grid-column:1 / span 8;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.lab-note b{color:var(--ink);font-weight:620}
+
+/* 보도 */
+.press{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:32px;align-items:start}
+.press h2{grid-column:1 / span 4}
+.press-list{grid-column:5 / span 8;border-top:1px solid var(--ink)}
+.press-list li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;column-gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.press-list .src,.press-list time{font-size:13.5px;line-height:1.6;color:var(--muted);white-space:nowrap}
+.press-list time{font-variant-numeric:tabular-nums}
+.press-list a{font-size:16.5px;line-height:1.55;font-weight:540;letter-spacing:-.01em;text-decoration:none;
+  background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s,color .2s}
+.press-list a:hover{color:var(--accent-ink);background-size:100% 1px}
+/* 화살표가 혼자 다음 줄로 떨어지지 않게 앞 낱말에 붙인다(줄바꿈 없는 빈칸) */
+.press-list a{text-wrap:balance}
+.nb{white-space:nowrap}
+.press-list a::after{content:"\00a0↗";font-size:.85em;color:var(--muted)}
+
+/* 문의와 바닥 */
+.foot{background:var(--navy);color:var(--on-navy-2)}
+.foot-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:28px;padding-block:clamp(84px, 9vw, 132px) clamp(56px, 6vw, 88px)}
+.foot-copy{grid-column:1 / span 5;min-width:0}
+.foot-copy h2{color:var(--on-navy);font-size:clamp(34px, 4.1vw, 58px);line-height:1.08;letter-spacing:-.034em;font-weight:560}
+.foot-copy p{margin-top:18px;font-size:16px}
+.deck{display:inline-flex;align-items:center;gap:12px;height:48px;margin-top:30px;padding:0 20px;border-radius:var(--r-sm);
+  background:var(--on-navy);color:var(--navy);font-size:15px;font-weight:640;text-decoration:none;white-space:nowrap}
+.deck:hover{background:var(--mist)}
+.deck span{padding:1px 7px;border-radius:4px;background:var(--mist);color:var(--ink-2);font-size:12px;font-weight:650;letter-spacing:.04em}
+.deck:hover span{background:#fff}
+.contact{grid-column:7 / span 6;align-self:start}
+.contact div{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--navy-line)}
+.contact div:last-child{border-bottom:1px solid var(--navy-line)}
+.contact dt{font-size:13.5px;color:var(--on-navy-3)}
+.contact dd{color:var(--on-navy);font-size:clamp(16px, 1.3vw, 18px);line-height:1.55}
+.contact .tel{font-size:clamp(28px, 2.7vw, 38px);line-height:1.2;font-weight:480;letter-spacing:-.02em;text-decoration:none}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding-block:28px 44px;border-top:1px solid var(--navy-line);font-size:13.5px}
+.foot-brand{display:inline-flex;align-items:center;gap:12px;color:var(--on-navy);text-decoration:none}
+.foot-brand img{height:18px;width:auto}
+.foot-brand span{font-size:10.5px;font-weight:650;letter-spacing:.24em;padding-left:12px;border-left:1px solid rgba(255,255,255,.36);line-height:18px}
+.foot-co{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot-co b{color:var(--on-navy);font-weight:600}
+.foot-co a{color:var(--on-navy);text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* 움직임: 처음 뜰 때 글이 살짝 올라오기만 한다(숨기지 않음) */
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .legend{animation:rise 1s .12s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{transform:translateY(16px)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-media video,.hero .pause{display:none}
+  *,*::before,*::after{transition:none!important}
+}
+
+/* 좁은 화면 */
+@media (max-width:1180px){
+  .hero-in .wrap{grid-template-columns:minmax(0,1fr)}
+  .legend{max-width:34em}
+}
+@media (max-width:1100px){
+  .hero-media img,.hero-media video{object-position:64% 50%}
+  .nav{gap:22px}
+}
+@media (max-width:1080px){
+  .work-text,.lab-text{grid-column:1 / span 5}
+  .work-media,.lab-media{grid-column:6 / span 7}
+}
+@media (max-width:920px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:28px 20px 34px}
+  .stat:nth-child(odd){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--navy-line)}
+  .sec-head h2,.sec-head p{grid-column:1 / -1}
+  .work-text,.work-media,.lab-text,.lab-media{grid-column:1 / -1}
+  .work{row-gap:36px}
+  .press h2,.press-list{grid-column:1 / -1}
+  .foot-copy,.contact{grid-column:1 / -1}
+  .lab-note p{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  .nav a:not(.call){display:none}
+}
+@media (max-width:760px){
+  .biz{grid-template-columns:minmax(0,1fr);row-gap:56px}
+  .biz-card h3{margin-top:28px}
+  .drives{grid-template-columns:minmax(0,1fr);gap:48px}
+  .route{grid-template-columns:minmax(0,1fr)}
+  .stop{padding:0 0 34px 42px}
+  .stop:last-child{padding-bottom:0}
+  .stop::before{top:20px;bottom:-1px;left:9px;right:auto;width:2px;height:auto}
+  .stop.now::before{background:repeating-linear-gradient(180deg, var(--accent) 0 9px, transparent 9px 16px)}
+  .stop::after{top:1px}
+  .stop h3{margin-top:4px}
+  .cam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cam.fw{order:-2}
+  .cam.ft{order:-1}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo .b{aspect-ratio:3 / 2}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .press-list li{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+  .press-list a{grid-column:1 / -1;grid-row:2}
+}
+@media (max-width:600px){
+  /* 휴대폰: 제목은 위(하늘 쪽), 아래 절반은 예측 경로가 보이도록 비워 둔다 */
+  .hero{height:clamp(620px, 172vw, 760px)}
+  .hero-media img,.hero-media video{object-position:50% 70%}
+  .hero::before{background:
+    linear-gradient(180deg, rgba(var(--navy-rgb),.82) 0, rgba(var(--navy-rgb),.62) 34%, rgba(var(--navy-rgb),.12) 52%, rgba(var(--navy-rgb),0) 60%),
+    linear-gradient(0deg, rgba(var(--navy-rgb),1) 0, rgba(var(--navy-rgb),.6) 13%, rgba(var(--navy-rgb),0) 28%)}
+  .hero-in{top:80px}
+  .hero-in .wrap{height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding-block:30px 26px}
+  .hero h1{font-size:7.7vw;letter-spacing:-.03em}
+  .hero-links{margin-top:20px;gap:8px 20px;font-size:14.5px}
+  .readout{padding:16px 10px 10px}
+  .readout-meta{text-align:left}
+  .screen .pause{right:16px;bottom:16px}
+}
+@media (max-width:420px){
+  .top .wrap{height:68px}
+  .hero-in{top:68px}
+  .brand{gap:10px}
+  .brand img{height:19px}
+  .brand span{padding-left:10px;font-size:10.5px;letter-spacing:.2em}
+  .nav .call{height:34px;padding:0 14px;font-size:13.5px}
+  .stat-num{font-size:36px}
+  .stat{padding:24px 14px 28px}
+  .fact{grid-template-columns:5.6em minmax(0,1fr)}
+  .fact dt{font-size:22px}
+  .drive-data dd{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top" aria-label="첫 화면">
+  <div class="hero-media" aria-hidden="true">
+    <picture>
+      <source media="(max-width:600px)" srcset="media/hero-m-poster.jpg" width="600" height="1072">
+      <img src="media/hero-poster.jpg" alt="" width="1400" height="730">
+    </picture>
+    <video autoplay muted loop playsinline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+      <source src="media/hero-m.mp4" type="video/mp4" media="(max-width:600px)">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="샘튼 모빌리티 처음으로">
+        <img src="img/logo-white.svg" alt="Samton" width="104" height="22">
+        <span>MOBILITY</span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#story">걸어온 길</a>
+        <a href="#work">하는 일</a>
+        <a href="#drives">주행 기록</a>
+        <a href="#lab">기술 검증</a>
+        <a href="#news">보도</a>
+        <a class="call" href="#contact">협업 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-in">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>배차에서 자율주행까지,<br>운행을 위한 AI를 만듭니다.</h1>
+        <p class="hero-links">
+          <a href="#route-architect">루트아키텍트</a>
+          <a href="#ops">운수사 업무 시스템</a>
+          <a href="#autonomy">버스 자율주행</a>
+          <a class="dl" href="files/samton-mobility-deck.pdf" download data-deck hidden>소개서 PDF</a>
+        </p>
+      </div>
+      <div class="legend">
+        <button class="pause" type="button" hidden aria-label="배경 영상 일시정지"></button>
+        <p><b>NVIDIA Alpamayo가 예측한 경로</b>2026.10.01 인천 송도, 사람이 운전한 수소전기버스의 녹화 영상</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="주요 성과">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat">
+        <p class="stat-num">최우수상</p>
+        <p class="stat-label">SK이노베이션 AI 임팩트 솔루션</p>
+        <p class="stat-note">186개 팀 중 10개 팀 선정 뒤 수상, 2026.11</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">8.9<small>%</small></p>
+        <p class="stat-label">빈 차로 달린 거리 감소</p>
+        <p class="stat-note">과거 운행 3,068건을 다시 배차</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">79만<small>장</small></p>
+        <p class="stat-label">대형 버스 실주행 녹화</p>
+        <p class="stat-note">카메라 6대, 세 번 주행</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">1.54<small>초</small></p>
+        <p class="stat-label">차량용 컴퓨터에서 판단 한 번</p>
+        <p class="stat-note">Alpamayo 2 Edge, Jetson AGX Orin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>걸어온 길</h2>
+      <p>실제 버스 녹화에서 시작해 차량용 컴퓨터 구동까지 왔습니다.</p>
+    </div>
+    <ol class="route">
+      <li class="stop">
+        <p class="when">2026.09 – 10</p>
+        <h3>대형 버스 실주행 녹화</h3>
+        <p>인천 송도와 서울대 FMTC 트랙에서 세 번</p>
+      </li>
+      <li class="stop">
+        <p class="when">2026.11</p>
+        <h3>배차 AI 최우수상</h3>
+        <p>루트아키텍트, SK이노베이션 AI 임팩트 솔루션</p>
+      </li>
+      <li class="stop now">
+        <p class="when">2026.12</p>
+        <h3>차량용 컴퓨터에서 VLA 구동</h3>
+        <p>판단 한 번 1.54초, 버스 녹화로 3D 장면 학습</p>
+      </li>
+      <li class="stop next">
+        <p class="when">2027 목표</p>
+        <h3>버스 자율주행 시연</h3>
+        <p>서울대 FMTC 트랙</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec paper" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>하는 일</h2>
+    </div>
+
+    <div class="biz">
+      <article class="biz-card" id="route-architect">
+        <figure>
+          <div class="ph"><img src="img/award.jpg" alt="AI 임팩트 솔루션 데이 2026 무대에서 최우수상 상패를 받는 모습" width="800" height="450" loading="lazy"></div>
+          <figcaption class="cap"><span class="num">2026.11.13 AI 임팩트 솔루션 데이</span><span>사진 SK이노베이션 제공</span></figcaption>
+        </figure>
+        <h3>루트아키텍트</h3>
+        <p class="work-lead">빈 차로 달리는 거리를 줄이는 배차 AI입니다.</p>
+        <dl class="facts">
+          <div class="fact"><dt>8.9%</dt><dd><b>빈 차로 달린 거리 감소</b>과거 운행 3,068건을 다시 배차한 결과</dd></div>
+          <div class="fact"><dt>최우수상</dt><dd><b>SK이노베이션 AI 임팩트 솔루션</b>186개 팀 중 10개 팀 선정 뒤 수상, 2026.11.13</dd></div>
+        </dl>
+      </article>
+
+      <article class="biz-card" id="ops">
+        <figure>
+          <div class="ph"><img src="img/ops-bus-front.jpg" alt="송도 도로변에 선 대형 버스. 빨간 지붕 띠 아래 유리창에 하늘과 건물이 비친다" width="1280" height="720" loading="lazy"></div>
+          <figcaption class="cap"><span class="num">2026.10.01 인천 송도</span><span>유니버스 수소전기</span></figcaption>
+        </figure>
+        <h3>운수사 업무 시스템</h3>
+        <p class="work-lead">견적부터 배차, 정산까지 잇는 시스템으로, 운수사 현장에서 쓰고 있습니다.</p>
+        <dl class="facts">
+          <div class="fact"><dt>견적</dt><dd><b>운행 요청을 받아 견적 작성</b></dd></div>
+          <div class="fact"><dt>배차</dt><dd><b>차량과 승무사원 배정</b></dd></div>
+          <div class="fact"><dt>정산</dt><dd><b>운행 결과를 정산까지 연결</b></dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <article class="work" id="autonomy">
+      <div class="work-text">
+        <h3>버스 자율주행</h3>
+        <p class="work-lead">대형 버스에 카메라를 달아 실제 도로를 녹화하고, NVIDIA Alpamayo로 버스의 경로를 예측합니다.</p>
+        <dl class="facts">
+          <div class="fact"><dt>3회</dt><dd><b>12 m급 대형 버스 실주행</b>인천 송도, 서울대 FMTC 트랙</dd></div>
+          <div class="fact"><dt>6대</dt><dd><b>카메라 동시 녹화</b>직접 만든 녹화 장치, Jetson AGX Orin</dd></div>
+        </dl>
+      </div>
+      <figure class="work-media">
+        <div class="duo">
+          <div class="ph a"><img src="img/bus-cam-side.jpg" alt="버스 앞쪽 빨간 지붕 띠 옆 유리에 붙인 카메라" width="1200" height="800" loading="lazy"></div>
+          <div class="ph b"><img src="img/bus-cameras.jpg" alt="버스 앞면 위 검은 패널에 나란히 붙인 카메라 두 대" width="960" height="1200" loading="lazy"></div>
+        </div>
+        <figcaption class="cap"><span class="num">2026.10.01 유니버스 수소전기 12 m급</span><span>앞면 위 2대, 옆면 2대, 뒤보기 2대</span></figcaption>
+      </figure>
+      <figure class="cams">
+        <div class="cam-wall">
+          <ul class="cam-grid">
+            <li class="cam"><img src="img/cam-left.jpg" alt="왼쪽 카메라: 사장교 주탑과 송도 고층 건물" width="960" height="538" loading="lazy"><span>왼쪽</span></li>
+            <li class="cam fw"><img src="img/cam-front-wide.jpg" alt="전면 광각 카메라: 다리 위 도로와 앞차" width="960" height="538" loading="lazy"><span>전면 광각</span></li>
+            <li class="cam"><img src="img/cam-right.jpg" alt="오른쪽 카메라: 다리 난간과 건물" width="960" height="538" loading="lazy"><span>오른쪽</span></li>
+            <li class="cam"><img src="img/cam-rear-left.jpg" alt="왼쪽 뒤보기 카메라: 지나온 사장교 주탑" width="960" height="538" loading="lazy"><span>왼쪽 뒤</span></li>
+            <li class="cam ft"><img src="img/cam-front-tele.jpg" alt="전면 60도 카메라: 앞쪽 도로와 차량들" width="960" height="538" loading="lazy"><span>전면 60°</span></li>
+            <li class="cam"><img src="img/cam-rear-right.jpg" alt="오른쪽 뒤보기 카메라: 옆 차로의 승용차" width="960" height="538" loading="lazy"><span>오른쪽 뒤</span></li>
+          </ul>
+          <p class="cam-status"><b>카메라 6대 동시 녹화</b><span>같은 순간의 화면 6개, 초당 30장씩</span></p>
+        </div>
+        <figcaption class="cap"><span class="num">2026.10.01 인천 송도 교량 구간</span></figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec dark" id="drives">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>주행 기록</h2>
+      <p>사람이 운전한 버스를 녹화하고, 그 영상으로 NVIDIA Alpamayo가 버스의 경로를 예측했습니다.</p>
+    </div>
+    <ol class="drives">
+      <li class="drive">
+        <div class="shot"><img src="img/drive-0928.jpg" alt="송도 도심 대로. 고층 건물 아래 차로 위에 예측 경로가 주황 띠로 그려져 있다" width="1200" height="800" loading="lazy"></div>
+        <p class="drive-date">2026.09.28</p>
+        <h3>인천 송도</h3>
+        <p class="drive-car">현대 유니버스 12 m급</p>
+        <dl class="drive-data">
+          <div><dt>카메라</dt><dd>6<small>대</small></dd></div>
+          <div><dt>녹화</dt><dd>25<small>분</small></dd></div>
+        </dl>
+      </li>
+      <li class="drive">
+        <div class="shot"><img src="img/drive-1001.jpg" alt="송도 사장교 위를 달리는 장면. 케이블 사이 도로에 예측 경로가 주황 띠로 그려져 있다" width="1200" height="800" loading="lazy"></div>
+        <p class="drive-date">2026.10.01</p>
+        <h3>인천 송도</h3>
+        <p class="drive-car">유니버스 수소전기 12 m급</p>
+        <dl class="drive-data">
+          <div><dt>카메라</dt><dd>6<small>대</small></dd></div>
+          <div><dt>녹화</dt><dd>38<small>분</small></dd></div>
+        </dl>
+      </li>
+      <li class="drive">
+        <div class="shot"><img src="img/drive-1002.jpg" alt="시험 트랙 교차로 앞. 오른쪽으로 꺾이는 예측 경로가 주황 띠로 그려져 있다" width="1200" height="800" loading="lazy"></div>
+        <p class="drive-date">2026.10.02</p>
+        <h3>서울대 시흥캠퍼스 FMTC 트랙</h3>
+        <p class="drive-car">유니버스 수소전기 12 m급</p>
+        <dl class="drive-data">
+          <div><dt>카메라</dt><dd>6<small>대</small></dd></div>
+          <div><dt>녹화</dt><dd>10<small>분</small></dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>기술 검증</h2>
+      <p>Alpamayo 같은 VLA 모델과 직접 찍은 버스 녹화로, 적은 비용과 짧은 시간에 자율주행에 다가갑니다.</p>
+    </div>
+
+    <article class="lab first" id="edge">
+      <div class="lab-text">
+        <h3>차량용 컴퓨터에서 VLA 구동</h3>
+        <p class="work-lead">NVIDIA의 자율주행 VLA 모델 Alpamayo 2 Edge를 Jetson AGX Orin에서 돌려, 판단 한 번에 1.54초까지 줄였습니다.</p>
+      </div>
+      <figure class="lab-media">
+        <div class="screen">
+          <div class="edge-video" id="edge-video" hidden>
+            <video controls playsinline preload="none" aria-label="버스 주행 녹화 위에 Alpamayo 2 Edge가 예측한 경로를 얹은 시연 영상"></video>
+          </div>
+          <div class="readout">
+            <p class="readout-num">1.54<small>초</small></p>
+            <p class="readout-meta"><b>판단 한 번(추론)</b><span>처음 5.4초에서 줄였습니다</span></p>
+          </div>
+        </div>
+        <figcaption class="cap"><span>어텐션 계산 경로를 고치고 CUDA graph, FlashAttention 2, torch.compile을 적용했습니다.</span><span class="num">2026.12</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="lab" id="scene">
+      <div class="lab-text">
+        <h3>버스 녹화로 만든 3D 장면</h3>
+        <p class="work-lead">라이다와 위치 기록 없이, 카메라 6대로 28초 동안 찍은 버스 녹화만으로 3D 장면을 학습했습니다.</p>
+      </div>
+      <figure class="lab-media">
+        <div class="screen">
+          <video muted loop playsinline preload="none" poster="media/rv-3d-poster.jpg" width="1280" height="704" data-inview aria-label="3D 장면에서 그린, 버스 뒤 위에서 내려다본 화면">
+            <source src="media/rv-3d.mp4" type="video/mp4">
+          </video>
+          <button class="pause" type="button" hidden aria-label="영상 일시정지"></button>
+        </div>
+        <figcaption class="cap"><span>버스 뒤 위에서 내려다본 화면입니다. 이 자리에는 카메라가 없었습니다.</span><span class="num">2026.10.02 녹화, 서울대 시흥캠퍼스</span></figcaption>
+      </figure>
+      <figure class="pair">
+        <div class="shot"><img src="img/3d-real-front.jpg" alt="앞 60도 카메라가 찍은 실제 사진: 건물 앞 도로와 문을 연 흰 승합차" width="1280" height="639" loading="lazy"><span class="tag">실제 사진</span></div>
+        <div class="shot"><img src="img/3d-render-front.jpg" alt="같은 카메라 자리에서 3D 장면으로 그린 화면: 실제 사진과 거의 같다" width="1280" height="639" loading="lazy"><span class="tag">3D 장면에서 그린 화면</span></div>
+        <figcaption class="cap"><span>앞 60° 카메라 자리에서 그린 화면이 실제 사진과 거의 같습니다.</span><span>3D Gaussian Splatting(gsplat)</span></figcaption>
+      </figure>
+    </article>
+
+    <div class="lab-note">
+      <p><b>차량 제어는 다음 단계입니다.</b> 2027년 안에 서울대 FMTC 트랙에서 주행 시연을 하는 것이 목표입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="news">
+  <div class="wrap press">
+    <h2>보도</h2>
+    <ul class="press-list">
+      <li><span class="src">더나은미래</span><a href="https://futurechosun.com/archives/166593">AI로 특수교육 돕고 폐배터리 손실 줄인다…사회문제 푸는 스타트업 10곳</a><time datetime="2026-11-13">2026.11.13</time></li>
+      <li><span class="src">SK이노베이션</span><a href="https://askinno.com/archives/172736">AI 임팩트 솔루션 데이 2026 개최, 우수 3개 AI 스타트업 최종 선정</a><time datetime="2026-11-17">2026.11.17</time></li>
+      <li><span class="src">EBN</span><a href="https://www.ebn.co.kr/news/articleView.html?idxno=1731907">큐네스티·SK이노베이션, <span class="nb">‘AI 임팩트 솔루션 데이’</span> 성료</a><time datetime="2026-11-17">2026.11.17</time></li>
+      <li><span class="src">헤럴드경제</span><a href="https://biz.heraldcorp.com/article/10939252">SK이노, 에너지·사회문제 해결 우수 3개 AI 스타트업 선정</a><time datetime="2026-11-17">2026.11.17</time></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-copy">
+        <h2>협업 문의</h2>
+        <p>운수사, 공공기관, 투자 문의를 받습니다.</p>
+        <a class="deck" href="files/samton-mobility-deck.pdf" download data-deck hidden>소개서 내려받기<span>PDF</span></a>
+      </div>
+      <dl class="contact">
+        <div><dt>전화</dt><dd><a class="tel" href="tel:070-4107-9524">070-4107-9524</a></dd></div>
+        <div><dt>주소</dt><dd>인천광역시 연수구 갯벌로 12, 미추홀타워 별관 A동 4층 401호</dd></div>
+      </dl>
+    </div>
+    <div class="foot-bottom">
+      <a class="foot-brand" href="#top" aria-label="샘튼 모빌리티 처음으로"><img src="img/logo-white.svg" alt="Samton" width="85" height="18"><span>MOBILITY</span></a>
+      <p class="foot-co"><b>주식회사 샘튼</b><a href="https://samton.co.kr">samton.co.kr</a><span>© 2026 Samton Inc.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  // 정지 단추: 영상이 실제로 재생되기 시작한 뒤에만 보인다(영상을 못 불러오면 정지 사진만 남는다)
+  function bindPause(v, b) {
+    function sync() {
+      var paused = v.paused;
+      b.dataset.state = paused ? 'paused' : 'playing';
+      b.setAttribute('aria-label', paused ? '영상 재생' : '영상 일시정지');
+    }
+    b.addEventListener('click', function () {
+      if (v.paused) { v.dataset.user = ''; play(v); } else { v.dataset.user = 'paused'; v.pause(); }
+    });
+    v.addEventListener('playing', function () { b.hidden = false; sync(); });
+    v.addEventListener('pause', sync);
+    sync();
+  }
+
+  // 첫 화면 영상
+  var hero = document.querySelector('.hero-media video');
+  var heroBtn = document.querySelector('.hero .pause');
+  if (hero) {
+    if (reduce) { hero.removeAttribute('autoplay'); try { hero.pause(); } catch (e) {} }
+    else if (heroBtn) bindPause(hero, heroBtn);
+  }
+
+  // 3D 장면 영상: 화면에 보일 때만 재생한다. 움직임을 줄인 설정이면 재생 단추만 둔다
+  var rv = document.querySelector('video[data-inview]');
+  if (rv) {
+    var rvBtn = rv.parentNode.querySelector('.pause');
+    if (reduce) {
+      rv.controls = true;
+    } else {
+      if (rvBtn) bindPause(rv, rvBtn);
+      if ('IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { if (rv.dataset.user !== 'paused') play(rv); }
+            else if (!rv.paused) rv.pause();
+          });
+        }, { threshold: 0.35 });
+        seen.observe(rv);
+      } else {
+        play(rv);
+      }
+    }
+  }
+
+  // 나중에 올리는 파일: 있으면 보이고, 없으면 그 칸을 숨긴 채로 둔다.
+  // 없는 주소에 첫 페이지(HTML)를 돌려주는 서버도 있어 내용 형식까지 본다.
+  function exists(url) {
+    if (!window.fetch) return Promise.resolve(false);
+    function good(r) {
+      var type = (r.headers.get('content-type') || '').toLowerCase();
+      return r.ok && type.indexOf('text/html') === -1;
+    }
+    return fetch(url, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+      if (r.status === 405 || r.status === 501) {
+        return fetch(url, { headers: { Range: 'bytes=0-0' }, cache: 'no-cache' }).then(good);
+      }
+      return good(r);
+    }).catch(function () { return false; });
+  }
+
+  // 소개서 PDF
+  exists('files/samton-mobility-deck.pdf').then(function (ok) {
+    if (!ok) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-deck]'), function (el) { el.hidden = false; });
+  });
+
+  // Alpamayo 2 Edge 시연 영상
+  var box = document.getElementById('edge-video');
+  if (box) {
+    exists('media/edge-demo.mp4').then(function (ok) {
+      if (!ok) return;
+      return exists('media/edge-demo-poster.jpg').then(function (hasPoster) {
+        var v = box.querySelector('video');
+        if (hasPoster) v.poster = 'media/edge-demo-poster.jpg';
+        v.addEventListener('loadedmetadata', function () {
+          if (v.videoWidth && v.videoHeight) v.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
+        });
+        v.addEventListener('error', function () { box.hidden = true; });
+        v.preload = 'metadata';
+        v.src = 'media/edge-demo.mp4' + (hasPoster ? '' : '#t=0.1');
+        box.hidden = false;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
